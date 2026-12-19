@@ -1,3 +1,4 @@
+import "./formulas.css";
 import "./globals.css";
 
 export const metadata = { title: "Semestre | Organização de estudos" };

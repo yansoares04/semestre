@@ -7,3 +7,4 @@ uploads/
 out/
 *.tsbuildinfo
 next-env.d.ts
+app/formulas.css

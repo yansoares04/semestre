@@ -1,3 +1,9 @@
+import { Visual, Waves } from "./visual";
+import { coverKey, removePhoto } from "./photos";
+import dynamic from "next/dynamic";
+const Notebook = dynamic(() => import("./notebook"), {
+  loading: () => <p>Carregando caderno…</p>,
+});
 import { useState, useEffect, ReactNode } from "react";
 import {
   BookOpen,
@@ -36,10 +42,12 @@ const menu = [
 ];
 
 export default function Dashboard({
+  greeting,
   active,
   uid,
   children,
 }: {
+  greeting?: string;
   active?: Term;
   uid: string;
   children: ReactNode;
@@ -149,7 +157,23 @@ export default function Dashboard({
         setError("Remova os PDFs da aba Arquivos antes de excluir a matéria.");
         return;
       }
+      const notes = await db
+        .from("notes")
+        .select("id")
+        .eq("user_id", uid)
+        .eq("course_id", c.id)
+        .limit(1);
+      if (notes.error) throw notes.error;
+      if (notes.data.length) {
+        setError(
+          "Para preservar suas anotações, esvazie o caderno antes de excluir a matéria.",
+        );
+        return;
+      }
       await deleteCourse(uid, active!.id, c.id);
+      await removePhoto(coverKey(uid, c.id)).catch(() =>
+        setError("A capa pode continuar ocupando espaço no armazenamento."),
+      );
       setData(courses.filter((x) => x.id !== c.id));
       location.hash = "materias";
     } catch {
@@ -161,16 +185,8 @@ export default function Dashboard({
   const cards = (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {courses.map((c) => (
-        <a
-          className="panel course"
-          key={c.id}
-          href={"#materia/" + c.id}
-          style={{ borderTopColor: c.color }}
-        >
-          <div className="flex items-center justify-between gap-2 text-xs font-bold muted">
-            <span>{c.code || c.workload_hours + " h"}</span>
-            <ChevronRight size={18} />
-          </div>
+        <a className="panel course tile" key={c.id} href={"#materia/" + c.id}>
+          <Visual uid={uid} course={c} mini />
           <h2 className="my-2 leading-tight">{c.name}</h2>
           <p className="muted text-sm">
             {c.professor || "Professor a definir"}
@@ -255,27 +271,32 @@ export default function Dashboard({
       return (
         <>
           {back}
-          <section className="panel course" style={{ borderTopColor: c.color }}>
-            <p className="accent text-sm font-semibold">{c.code}</p>
-            <h1>{c.name}</h1>
-            <div className="toolbar mb-6 border-b pb-4">
-              {["Resumo", "Arquivos", "Tarefas e provas"].map((v, i) => {
-                const section = ["resumo", "arquivos", "eventos"][i];
-                return (
-                  <a
-                    className="outlineBtn"
-                    aria-current={
-                      (tab || "resumo") === section ? "page" : undefined
-                    }
-                    key={v}
-                    href={"#materia/" + c.id + "/" + section}
-                  >
-                    {v}
-                  </a>
-                );
-              })}
+          <Visual key={c.id} uid={uid} course={c} />
+          <section className="folder">
+            <div className="folderTabs">
+              {["Resumo", "Arquivos", "Caderno", "Tarefas e provas"].map(
+                (v, i) => {
+                  const section = ["resumo", "arquivos", "caderno", "eventos"][
+                    i
+                  ];
+                  return (
+                    <a
+                      className="folderTab"
+                      aria-current={
+                        (tab || "resumo") === section ? "page" : undefined
+                      }
+                      key={v}
+                      href={"#materia/" + c.id + "/" + section}
+                    >
+                      {v}
+                    </a>
+                  );
+                },
+              )}
             </div>
-            {tab === "arquivos" ? (
+            {tab === "caderno" ? (
+              <Notebook key={c.id} uid={uid} course={c.id} />
+            ) : tab === "arquivos" ? (
               <Files key={c.id} uid={uid} course={c.id} />
             ) : tab === "eventos" ? (
               <Agenda key={c.id} mode="subject" courses={[c]} uid={uid} />
@@ -412,31 +433,17 @@ export default function Dashboard({
     return (
       <>
         {home && (
-          <section className="relative mb-6 overflow-hidden rounded-3xl bg-[#10483f] p-7 text-white">
-            <svg
-              aria-hidden="true"
-              className="absolute -right-12 -top-12 opacity-50"
-              width="280"
-              height="260"
-              fill="none"
-              stroke="#93f8cd"
-            >
-              {Array.from({ length: 32 }, (_, i) => (
-                <ellipse
-                  key={i}
-                  cx="140"
-                  cy="130"
-                  rx="120"
-                  ry="54"
-                  transform={"rotate(" + i * 5 + " 140 130)"}
-                />
-              ))}
-            </svg>
-            <div className="relative">
-              <p className="text-emerald-200 text-sm font-semibold">
-                Período ativo
-              </p>
-              <h1 className="mt-1 text-4xl">{active?.name}</h1>
+          <section className="banner homeBanner mb-6">
+            <Waves />
+            <div className="bannerText">
+              <span>Período ativo · {active?.name}</span>
+              <h1>
+                Olá
+                {greeting
+                  ? ", " + greeting.charAt(0).toUpperCase() + greeting.slice(1)
+                  : ""}
+                !
+              </h1>
               <p>
                 {courses.length} {courses.length === 1 ? "matéria" : "matérias"}{" "}
                 · {hours.toLocaleString("pt-BR")} h

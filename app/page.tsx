@@ -1,4 +1,5 @@
 "use client";
+import { Visual } from "./visual";
 import Dashboard from "./dashboard";
 import { FormEvent, useEffect, useState } from "react";
 import {
@@ -139,7 +140,7 @@ export default function Page() {
   return (
     <>
       <header className="border-b">
-        <div className="wrap flex h-20 items-center gap-3">
+        <div className="wrap flex h-20 items-center gap-2 sm:gap-3">
           <Sigma
             className="rounded-xl bg-emerald-800 p-2 text-white"
             size={40}
@@ -149,12 +150,20 @@ export default function Page() {
             <Theme />
           </div>
           {user && (
+            <Visual
+              key={user.id}
+              uid={user.id}
+              initial={user.email?.charAt(0)}
+            />
+          )}
+          {user && (
             <button
               className="flex items-center gap-2 p-2 text-sm"
+              aria-label="Sair"
               onClick={() => db.auth.signOut({ scope: "local" })}
             >
               <LogOut size={17} />
-              Sair
+              <span className="hidden sm:inline">Sair</span>
             </button>
           )}
         </div>
@@ -238,7 +247,17 @@ function Terms({ user }: { user: User }) {
     }
   }
   return (
-    <Dashboard uid={uid} active={active} key={active?.id}>
+    <Dashboard
+      greeting={
+        user.email
+          ?.split("@")[0]
+          .replace(/[0-9]+$/, "")
+          .split(/[._-]/)[0]
+      }
+      uid={uid}
+      active={active}
+      key={active?.id}
+    >
       <p className="accent break-all text-sm">{user.email}</p>
       <h1 className="mt-2 mb-7 text-3xl font-bold tracking-tight sm:text-4xl">
         Meus períodos

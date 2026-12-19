@@ -38,4 +38,8 @@ Arquivos permite enviar PDF, buscar por nome e categoria, abrir, baixar ou exclu
 
 Calendário do período em mês, semana e lista de eventos, com filtro por matéria. Em Datas das aulas é possível limitar as repetições semanais. Fora do intervalo, permanecem provas, tarefas, trabalhos e outros eventos. O painel mostra os próximos sete dias e até três provas. A aba Tarefas e provas lê os mesmos dados. Não há alteração de esquema nesta atualização.
 
-Próxima etapa ainda não iniciada: anotações Markdown com fórmulas.
+## Etapa 5 • caderno e personalização
+
+As anotações usam notes com metadados de fotos e favoritos em um comentário ao fim do Markdown. O navegador redimensiona JPG, PNG e WebP de até 15 MB por imagem e guarda cada foto como PDF de uma página na pasta privada da conta em materiais. As imagens são exibidas a partir dos PDFs. Não há migração de banco. A atualização dos arquivos e das notas ocorre em operações separadas.
+
+O script fonts.mjs incorpora as fontes do KaTeX no CSS gerado antes do desenvolvimento e da compilação. Testes em navegador com API simulada cobriram criação, edição, busca, favoritos, exclusão, fotos, capa e avatar. Notas de avaliações, faltas e biblioteca continuam pendentes.
