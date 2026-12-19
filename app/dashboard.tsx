@@ -11,6 +11,11 @@ import {
   Trash2,
   ArrowLeft,
 } from "lucide-react";
+import Timetable from "./timetable";
+import Files from "./files";
+import Agenda from "./agenda";
+import { CalendarRange } from "lucide-react";
+import { db } from "./client";
 import type { Term } from "./client";
 import {
   Course,
@@ -26,6 +31,7 @@ const menu = [
   { path: "inicio", label: "Início", Icon: LayoutDashboard },
   { path: "materias", label: "Matérias", Icon: BookOpen },
   { path: "grade", label: "Grade semanal", Icon: CalendarDays },
+  { path: "calendario", label: "Calendário", Icon: CalendarRange },
   { path: "periodos", label: "Períodos", Icon: Layers },
 ];
 
@@ -43,6 +49,10 @@ export default function Dashboard({
   const [error, setError] = useState("");
   const [retry, reload] = useState(0);
   const [pending, setPending] = useState(false);
+  const [dates, setDates] = useState({
+    starts_on: active?.starts_on,
+    ends_on: active?.ends_on,
+  });
   const term = active?.id;
   useEffect(() => {
     const navigate = () => {
@@ -70,7 +80,7 @@ export default function Dashboard({
 
   if (!active) return <>{children}</>;
   const courses = data ?? [];
-  const [page, id] = route.split("/");
+  const [page, id, tab] = route.split("/");
   const selected = courses.find((c) => c.id === id);
   const hours = courses.reduce((sum, c) => sum + Number(c.workload_hours), 0);
   const week = days.map((day, i) => ({
@@ -85,15 +95,17 @@ export default function Dashboard({
   }));
   const today =
     week[
-      "Mon Tue Wed Thu Fri Sat Sun"
-        .split(" ")
-        .indexOf(
-          new Intl.DateTimeFormat("en-US", {
-            weekday: "short",
-            timeZone: "America/Fortaleza",
-          }).format(new Date()),
-        )
+      "Mon Tue Wed Thu Fri Sat Sun".split(" ").indexOf(
+        new Intl.DateTimeFormat("en-US", {
+          weekday: "short",
+          timeZone: "America/Fortaleza",
+        }).format(new Date()),
+      )
     ];
+  const dayKey = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+  const withinToday =
+    (!dates.starts_on || dates.starts_on <= dayKey) &&
+    (!dates.ends_on || dates.ends_on >= dayKey);
   const back = (
     <a
       className="accent mb-5 flex items-center gap-2 text-sm font-semibold"
@@ -126,6 +138,17 @@ export default function Dashboard({
       return;
     setPending(true);
     try {
+      const check = await db
+        .from("files")
+        .select("id")
+        .eq("user_id", uid)
+        .eq("course_id", c.id)
+        .limit(1);
+      if (check.error) throw check.error;
+      if (check.data.length) {
+        setError("Remova os PDFs da aba Arquivos antes de excluir a matéria.");
+        return;
+      }
       await deleteCourse(uid, active!.id, c.id);
       setData(courses.filter((x) => x.id !== c.id));
       location.hash = "materias";
@@ -235,56 +258,154 @@ export default function Dashboard({
           <section className="panel course" style={{ borderTopColor: c.color }}>
             <p className="accent text-sm font-semibold">{c.code}</p>
             <h1>{c.name}</h1>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {Object.entries({
-                Professor: c.professor,
-                Sala: c.room,
-                "Carga horária": c.workload_hours + " h",
-                Provas: c.exam_count,
-                "Limite de faltas":
-                  mins / 60 + " h (" + c.absence_limit_pct + "%)",
-              }).map(([key, v]) => (
-                <div key={key}>
-                  <p className="muted text-sm">{key}</p>
-                  <strong>{v || "A definir"}</strong>
+            <div className="toolbar mb-6 border-b pb-4">
+              {["Resumo", "Arquivos", "Tarefas e provas"].map((v, i) => {
+                const section = ["resumo", "arquivos", "eventos"][i];
+                return (
+                  <a
+                    className="outlineBtn"
+                    aria-current={
+                      (tab || "resumo") === section ? "page" : undefined
+                    }
+                    key={v}
+                    href={"#materia/" + c.id + "/" + section}
+                  >
+                    {v}
+                  </a>
+                );
+              })}
+            </div>
+            {tab === "arquivos" ? (
+              <Files key={c.id} uid={uid} course={c.id} />
+            ) : tab === "eventos" ? (
+              <Agenda key={c.id} mode="subject" courses={[c]} uid={uid} />
+            ) : (
+              <>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {Object.entries({
+                    Professor: c.professor,
+                    Sala: c.room,
+                    "Carga horária": c.workload_hours + " h",
+                    Provas: c.exam_count,
+                    "Limite de faltas":
+                      mins / 60 + " h (" + c.absence_limit_pct + "%)",
+                  }).map(([key, v]) => (
+                    <div key={key}>
+                      <p className="muted text-sm">{key}</p>
+                      <strong>{v || "A definir"}</strong>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            <h2 className="mt-6 border-t pt-5">
-              <Clock size={18} />
-              Horários
-            </h2>
-            {c.class_schedules.map((s) => (
-              <p key={s.id} className="mt-2">
-                {days[s.weekday - 1]} · {duration(s)}
-              </p>
-            ))}
-            {!c.class_schedules.length && (
-              <p className="muted">Sem horários cadastrados.</p>
+                <h2 className="mt-6 border-t pt-5">
+                  <Clock size={18} />
+                  Horários
+                </h2>
+                {c.class_schedules.map((s) => (
+                  <p key={s.id} className="mt-2">
+                    {days[s.weekday - 1]} · {duration(s)}
+                  </p>
+                ))}
+                {!c.class_schedules.length && (
+                  <p className="muted">Sem horários cadastrados.</p>
+                )}
+                <div className="mt-6 flex flex-wrap gap-4">
+                  <a className="primary" href={"#editar/" + c.id}>
+                    <Pencil size={16} />
+                    Editar matéria
+                  </a>
+                  <button
+                    disabled={pending}
+                    className="text-rose-600 flex items-center gap-2"
+                    onClick={() => remove(c)}
+                  >
+                    <Trash2 size={16} />
+                    Excluir
+                  </button>
+                </div>
+              </>
             )}
-            <div className="mt-6 flex flex-wrap gap-4">
-              <a className="primary" href={"#editar/" + c.id}>
-                <Pencil size={16} />
-                Editar matéria
-              </a>
-              <button
-                disabled={pending}
-                className="text-rose-600 flex items-center gap-2"
-                onClick={() => remove(c)}
-              >
-                <Trash2 size={16} />
-                Excluir
-              </button>
-            </div>
           </section>
         </>
       );
     }
-    if (page === "grade")
+    if (page === "grade") return <Timetable courses={courses} />;
+    if (page === "calendario")
       return (
         <>
-          <h1>Grade semanal</h1>
-          <div className="grid gap-3">{week.map(lessons)}</div>
+          <details className="mb-4 text-sm" key={term}>
+            <summary className="cursor-pointer accent font-semibold">
+              Datas das aulas
+              {dates.starts_on && dates.ends_on
+                ? " · " +
+                  dates.starts_on.split("-").reverse().join("/") +
+                  " a " +
+                  dates.ends_on.split("-").reverse().join("/")
+                : " · Definir intervalo"}
+            </summary>
+            <form
+              className="panel p-4 mt-2"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const form = e.currentTarget,
+                  fields = new FormData(form);
+                const next = {
+                  starts_on: String(fields.get("start")) || null,
+                  ends_on: String(fields.get("end")) || null,
+                };
+                if (
+                  next.starts_on &&
+                  next.ends_on &&
+                  next.starts_on > next.ends_on
+                )
+                  return setError("Confira a ordem das datas.");
+                setPending(true);
+                setError("");
+                const { error } = await db
+                  .from("terms")
+                  .update(next)
+                  .eq("id", term)
+                  .eq("user_id", uid)
+                  .select("id")
+                  .single();
+                setPending(false);
+                if (error) return setError("Não foi possível salvar as datas.");
+                setDates(next);
+                form.closest("details")?.removeAttribute("open");
+              }}
+            >
+              <p className="muted mb-3">
+                Sem datas, a grade se repete toda semana. Provas e entregas
+                continuam visíveis fora do intervalo.
+              </p>
+              <div className="toolbar items-end">
+                <label>
+                  Primeira aula
+                  <input
+                    name="start"
+                    type="date"
+                    defaultValue={dates.starts_on || ""}
+                  />
+                </label>
+                <label>
+                  Última aula
+                  <input
+                    name="end"
+                    type="date"
+                    defaultValue={dates.ends_on || ""}
+                  />
+                </label>
+                <button className="primary" disabled={pending}>
+                  Salvar datas
+                </button>
+              </div>
+            </form>
+          </details>
+          <Agenda
+            mode="general"
+            courses={courses}
+            uid={uid}
+            datesRange={dates}
+          />
         </>
       );
     const home = page !== "materias";
@@ -345,7 +466,10 @@ export default function Dashboard({
           cards
         )}
         {home && courses.length > 0 && (
-          <div className="mt-6">{lessons(today)}</div>
+          <div className="mt-6">
+            {lessons({ ...today, lessons: withinToday ? today.lessons : [] })}
+            <Agenda mode="home" courses={courses} uid={uid} />
+          </div>
         )}
       </>
     );
@@ -360,7 +484,7 @@ export default function Dashboard({
           {active.name}
           <ChevronRight size={16} />
         </a>
-        <nav className="grid grid-cols-4 lg:grid-cols-1 gap-1">
+        <nav className="grid grid-cols-5 lg:grid-cols-1 gap-1">
           {menu.map(({ path, label, Icon }) => (
             <a
               key={path}

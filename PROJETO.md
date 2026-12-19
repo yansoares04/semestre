@@ -29,3 +29,13 @@ A semana usa segunda = 1 até domingo = 7. Horários sobrepostos na própria mat
 A gravação de matérias e horários usa requisições separadas e IDs estáveis. Se a rede cair entre elas, pode haver gravação parcial. Repetir o salvamento no mesmo formulário. Antes de incluir arquivos, revisar a exclusão em cascata e a remoção dos objetos no Storage.
 
 Teste em navegador com a API simulada, incluindo três matérias, seis horários, alteração, exclusão, troca de período e de conta. Próxima etapa sujeita a aprovação do usuário.
+
+## Etapas 3 e 4 • materiais e agenda
+
+A grade usa colunas de segunda a sexta e inclui o fim de semana quando há aulas. Uma linha por horário de início, com o fim dentro de cada bloco. Sem ação de impressão.
+
+Arquivos permite enviar PDF, buscar por nome e categoria, abrir, baixar ou excluir. A validação do navegador verifica extensão, tamanho, tipo declarado e marcadores de PDF. O bucket privado controla permissões, tamanho e tipo declarado. A gravação no Storage e no banco ocorre em duas requisições. Se houver falha de conexão, conferir ambos antes de reenviar. O app bloqueia a exclusão de matérias com PDFs vinculados.
+
+Calendário do período em mês, semana e lista de eventos, com filtro por matéria. Em Datas das aulas é possível limitar as repetições semanais. Fora do intervalo, permanecem provas, tarefas, trabalhos e outros eventos. O painel mostra os próximos sete dias e até três provas. A aba Tarefas e provas lê os mesmos dados. Não há alteração de esquema nesta atualização.
+
+Próxima etapa ainda não iniciada: anotações Markdown com fórmulas.

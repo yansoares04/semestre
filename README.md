@@ -2,9 +2,9 @@
 
 Organização pessoal de estudos com Next.js, TypeScript, Tailwind e Supabase.
 
-## Etapa 2
+## Etapas 1 a 4
 
-Matérias, professores, salas, horários, grade semanal e aulas de hoje. Login por e-mail e senha, saída, tema claro ou escuro e períodos por conta. Cadastre um semestre como 2027.1. O primeiro fica ativo. Ao ativar outro, o anterior vai para o histórico.
+Arquivos PDF, calendário de eventos, matérias, professores, salas, horários, grade semanal e aulas de hoje. Login por e-mail e senha, saída, tema claro ou escuro e períodos por conta. Cadastre um semestre como 2027.1. O primeiro fica ativo. Ao ativar outro, o anterior vai para o histórico.
 
 ## Desenvolvimento
 

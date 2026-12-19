@@ -7,7 +7,13 @@ export const db = createClient(
   { auth: { detectSessionInUrl: false } },
 );
 
-export type Term = { id: string; name: string; active: boolean };
+export type Term = {
+  id: string;
+  name: string;
+  active: boolean;
+  starts_on: string | null;
+  ends_on: string | null;
+};
 
 export async function loadTerms(uid: string) {
   const profile = await db
@@ -19,7 +25,7 @@ export async function loadTerms(uid: string) {
   if (!profile.data) throw new Error("sem-perfil");
   const { data, error } = await db
     .from("terms")
-    .select("id,name,active")
+    .select("id,name,active,starts_on,ends_on")
     .eq("user_id", uid)
     .order("name", { ascending: false });
   if (error) throw error;

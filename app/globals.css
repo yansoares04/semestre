@@ -3,47 +3,385 @@
 @tailwind utilities;
 
 :root {
-  --bg:#f5f7f6; --surface:white; --ink:#182f2b; --muted:#566865;
-  --line:#dae4df; --accent:#087154;
+  --bg: #f5f7f6;
+  --surface: white;
+  --ink: #182f2b;
+  --muted: #566865;
+  --line: #dae4df;
+  --accent: #087154;
 }
 .dark {
-  color-scheme:dark;
-  --bg:#101916; --surface:#182521; --ink:#f1faf6; --muted:#b9cbc4;
-  --line:#354943; --accent:#8be1bf;
+  color-scheme: dark;
+  --bg: #101916;
+  --surface: #182521;
+  --ink: #f1faf6;
+  --muted: #b9cbc4;
+  --line: #354943;
+  --accent: #8be1bf;
 }
-body {background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-* {border-color:var(--line)}
-.wrap {@apply mx-auto max-w-6xl px-5 sm:px-10}
-header,.panel {background:var(--surface)}
-.panel {@apply rounded-3xl border}
-.accent {color:var(--accent)}
-.muted {color:var(--muted)}
-h2 {@apply flex items-center gap-2 text-lg font-bold}
-html:not(.dark) .theme svg:last-child,.dark .theme svg:first-child {display:none}
-:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:540px){section svg[viewBox="0 0 320 230"]{right:-14%;opacity:.38}}
-label {@apply text-sm font-semibold}
-input:not([type=checkbox]) {@apply mt-2 block w-full min-w-0 rounded-xl border bg-transparent py-3 pl-3 text-base font-normal}
-.primary {@apply flex items-center justify-center gap-2 rounded-xl bg-emerald-800 py-3 font-semibold text-white hover:bg-emerald-900}
-button:disabled {opacity:.6}
-.art svg {width:100%;height:70%;top:-10%;right:0;transform:rotate(-25deg)}
-@media(max-width:767px){.art svg{height:120%;top:-10%;width:55%;right:-7%}}
-.primary {@apply px-4 text-sm}
-.dashboard h1 {@apply mb-5 text-2xl font-bold tracking-tight sm:text-3xl}
-.dashboard nav a {@apply flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-3 text-center text-xs font-semibold lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-sm}
-.dashboard nav a[aria-current] {background:#10483f;color:white}
-.dashboard nav a:hover {box-shadow:inset 0 0 0 1px var(--accent)}
-.course {@apply border-t-[5px] p-5;overflow-wrap:anywhere}
-a.course:hover {box-shadow:0 5px 18px #13483717;transform:translateY(-2px)}
-.dashboard input:not([type=checkbox]),select {background:var(--surface);color:var(--ink);min-width:0}
-.dashboard input[type=color] {width:42px;height:42px;padding:4px;margin:0;cursor:pointer}
-select {@apply mt-2 block w-full rounded-xl border p-3 text-base font-normal}
-.slot {display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}
-.slot label,form,label {min-width:0}
-p[role=alert]{@apply mb-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-900}
-@media(max-width:600px){
-.slot {grid-template-columns:1fr 1fr 40px}
-.slot label:first-child{grid-column:1/4}
-.slot input[type=time]{padding-left:5px;font-size:14px}
-.dashboard nav a{font-size:11px}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+* {
+  border-color: var(--line);
+}
+.wrap {
+  @apply mx-auto max-w-6xl px-5 sm:px-10;
+}
+header,
+.panel {
+  background: var(--surface);
+}
+.panel {
+  @apply rounded-3xl border;
+}
+.accent {
+  color: var(--accent);
+}
+.muted {
+  color: var(--muted);
+}
+h2 {
+  @apply flex items-center gap-2 text-lg font-bold;
+}
+html:not(.dark) .theme svg:last-child,
+.dark .theme svg:first-child {
+  display: none;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 540px) {
+  section svg[viewBox="0 0 320 230"] {
+    right: -14%;
+    opacity: 0.38;
+  }
+}
+label {
+  @apply text-sm font-semibold;
+}
+input:not([type="checkbox"]) {
+  @apply mt-2 block w-full min-w-0 rounded-xl border bg-transparent py-3 pl-3 text-base font-normal;
+}
+.primary {
+  @apply flex items-center justify-center gap-2 rounded-xl bg-emerald-800 py-3 font-semibold text-white hover:bg-emerald-900;
+}
+button:disabled {
+  opacity: 0.6;
+}
+.art svg {
+  width: 100%;
+  height: 70%;
+  top: -10%;
+  right: 0;
+  transform: rotate(-25deg);
+}
+@media (max-width: 767px) {
+  .art svg {
+    height: 120%;
+    top: -10%;
+    width: 55%;
+    right: -7%;
+  }
+}
+.primary {
+  @apply px-4 text-sm;
+}
+.dashboard h1 {
+  @apply mb-5 text-2xl font-bold tracking-tight sm:text-3xl;
+}
+.dashboard nav a {
+  @apply flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-3 text-center text-xs font-semibold lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-sm;
+}
+.dashboard nav a[aria-current] {
+  background: #10483f;
+  color: white;
+}
+.dashboard nav a:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.course {
+  @apply border-t-[5px] p-5;
+  overflow-wrap: anywhere;
+}
+a.course:hover {
+  box-shadow: 0 5px 18px #13483717;
+  transform: translateY(-2px);
+}
+.dashboard input:not([type="checkbox"]),
+select {
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+}
+.dashboard input[type="color"] {
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  margin: 0;
+  cursor: pointer;
+}
+select {
+  @apply mt-2 block w-full rounded-xl border p-3 text-base font-normal;
+}
+.slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+.slot label,
+form,
+label {
+  min-width: 0;
+}
+p[role="alert"] {
+  @apply mb-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-900;
+}
+@media (max-width: 600px) {
+  .slot {
+    grid-template-columns: 1fr 1fr 40px;
+  }
+  .slot label:first-child {
+    grid-column: 1/4;
+  }
+  .slot input[type="time"] {
+    padding-left: 5px;
+    font-size: 14px;
+  }
+  .dashboard nav a {
+    font-size: 11px;
+  }
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.outlineBtn {
+  @apply flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold;
+}
+.outlineBtn:hover,
+.date:hover {
+  background: var(--bg);
+}
+.outlineBtn[aria-pressed="true"],
+.outlineBtn[aria-current="page"] {
+  background: #10483f;
+  color: white;
+  border-color: #10483f;
+}
+
+.timetable {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 4px;
+}
+.timetable table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 14px;
+}
+.timetable th {
+  text-align: center;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-radius: 4px;
+  padding: 13px 2px;
+}
+.timetable th:first-child {
+  position: sticky;
+  left: 0;
+  width: 62px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.timetable thead th:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 11px;
+}
+.timetable td {
+  vertical-align: middle;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  height: 1px;
+}
+.timetable a {
+  height: 100%;
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 9px;
+  line-height: 1.2;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.timetable a:hover {
+  box-shadow: inset 0 0 0 3px #0004;
+}
+.timetable a div {
+  display: grid;
+  gap: 4px;
+}
+.timetable a span,
+.timetable small,
+.timetable time {
+  font-size: 12px;
+}
+.timetable time {
+  align-self: start;
+  font-variant-numeric: tabular-nums;
+}
+.timetable time:last-child {
+  align-self: end;
+}
+.timetable td:has(a + a) a {
+  height: auto;
+}
+.timetable a + a {
+  margin-top: 3px;
+}
+.entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: start;
+  min-height: 106px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 5px;
+  overflow: hidden;
+}
+.date > span {
+  font-size: 13px;
+  font-weight: bold;
+  width: 25px;
+  line-height: 25px;
+  border-radius: 50%;
+}
+.today {
+  background: #10483f;
+  color: white;
+}
+.date[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.outside {
+  opacity: 0.55;
+}
+.date small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid;
+  max-width: 100%;
+  padding: 3px 5px;
+  font-size: 11px;
+}
+.chip {
+  font-weight: bold;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.lesson {
+  color: var(--muted);
+}
+.agendaDialog {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 22px;
+  border-radius: 22px;
+  width: min(490px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+}
+.agendaDialog::backdrop {
+  background: #05191690;
+}
+.agendaDialog textarea {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 8px;
+  padding: 10px;
+  font-weight: 400;
+}
+.dashboard input[type="file"] {
+  padding: 9px;
+  font-size: 13px;
+}
+input::file-selector-button {
+  background: var(--bg);
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  padding: 6px;
+  margin-right: 8px;
+}
+@media (max-width: 720px) {
+  .dashboard nav a {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    padding-inline: 0;
+  }
+  .wrap {
+    padding-inline: 12px;
+  }
+  .date {
+    min-height: 62px;
+    align-items: center;
+    padding: 3px 1px;
+  }
+  .date small {
+    height: 4px;
+    width: 18px;
+    border-left-width: 18px;
+    border-radius: 4px;
+    padding: 0;
+    font-size: 0;
+  }
+  .date .lesson {
+    width: 7px;
+    border-left-width: 7px;
+    opacity: 0.6;
+  }
+  .entry > div:last-child {
+    max-width: 36px;
+  }
+  .agendaDialog input[type="date"],
+  .agendaDialog input[type="time"] {
+    font-size: 14px;
+    padding-left: 3px;
+  }
 }
