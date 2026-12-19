@@ -1,3 +1,5 @@
+import { Period, Performance } from "./progress";
+import Study from "./study";
 import Results from "./results";
 import { Visual, Waves } from "./visual";
 import { coverKey, removePhoto } from "./photos";
@@ -87,6 +89,11 @@ export default function Dashboard({
     };
   }, [uid, term, retry]);
 
+  const [clock, tick] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => tick(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   if (!active) return <>{children}</>;
   const courses = data ?? [];
   const [page, id, tab] = route.split("/");
@@ -108,10 +115,10 @@ export default function Dashboard({
         new Intl.DateTimeFormat("en-US", {
           weekday: "short",
           timeZone: "America/Fortaleza",
-        }).format(new Date()),
+        }).format(new Date(clock)),
       )
     ];
-  const dayKey = new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
+  const dayKey = new Date(clock - 3 * 3600000).toISOString().slice(0, 10);
   const withinToday =
     (!dates.starts_on || dates.starts_on <= dayKey) &&
     (!dates.ends_on || dates.ends_on >= dayKey);
@@ -167,7 +174,7 @@ export default function Dashboard({
       if (notes.error) throw notes.error;
       if (notes.data.length) {
         setError(
-          "Para preservar suas anotações, esvazie o caderno antes de excluir a matéria.",
+          "Para preservar suas anotações, remova as anotações, metas e sessões de estudo antes de excluir a matéria.",
         );
         return;
       }
@@ -459,8 +466,28 @@ export default function Dashboard({
                 {courses.length} {courses.length === 1 ? "matéria" : "matérias"}{" "}
                 · {hours.toLocaleString("pt-BR")} h
               </p>
+              <Period
+                start={dates.starts_on}
+                end={dates.ends_on}
+                today={dayKey}
+              />
             </div>
           </section>
+        )}
+        {home && courses.length > 0 && (
+          <div className="space-y-5 mb-7">
+            <div className="grid gap-5 md:grid-cols-2 items-start daily">
+              <div className="contents md:block md:space-y-5 min-w-0">
+                {lessons({
+                  ...today,
+                  lessons: withinToday ? today.lessons : [],
+                })}
+                <Study uid={uid} courses={courses} term={active!.id} />
+              </div>
+              <Agenda mode="home" courses={courses} uid={uid} />
+            </div>
+            <Performance uid={uid} terms={[active!]} courses={courses} />
+          </div>
         )}
         <div className="mb-5 flex items-center justify-between gap-3 flex-wrap">
           <h1 style={{ margin: 0 }}>Minhas matérias</h1>
@@ -482,12 +509,6 @@ export default function Dashboard({
           </div>
         ) : (
           cards
-        )}
-        {home && courses.length > 0 && (
-          <div className="mt-6">
-            {lessons({ ...today, lessons: withinToday ? today.lessons : [] })}
-            <Agenda mode="home" courses={courses} uid={uid} />
-          </div>
         )}
       </>
     );

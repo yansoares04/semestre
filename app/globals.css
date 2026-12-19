@@ -759,3 +759,64 @@ label:has(.sr-only:focus-visible) {
     column-gap: 14px;
   }
 }
+.metricRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% 26%;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.dueTag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 6px 9px;
+  border-radius: 10px;
+  max-width: 92px;
+  text-align: center;
+}
+.dueTag.late {
+  color: #bd4c10;
+  background: #ffebde;
+}
+progress {
+  appearance: none;
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+  color: var(--accent);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.homeBanner progress {
+  --line: #ffffff45;
+  --accent: #8affc9;
+}
+.homeBanner .bannerText {
+  width: 100%;
+}
+@media (max-width: 540px) {
+  .metricRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metricRow > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 767px) {
+  .daily > div > section:last-child {
+    order: 3;
+  }
+}

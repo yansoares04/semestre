@@ -49,3 +49,9 @@ O script fonts.mjs incorpora as fontes do KaTeX no CSS gerado antes do desenvolv
 As avaliações regulares usam grades. A média parcial considera apenas notas preenchidas e o simulador considera os pesos das avaliações pendentes. A meta inicial é 7, editável em courses.passing_grade. O simulador arredonda a nota necessária para cima ao centésimo e não calcula prova final. A quantidade de provas define o mínimo de linhas sugeridas ao abrir a aba. Para reduzir a quantidade, edite a matéria e remova as avaliações excedentes.
 
 Cada falta fica em attendance com a duração em minutos. O saldo usa a carga horária e o percentual da matéria. Testes locais cobriram pesos, zero, pendências, alteração e exclusão de faltas e isolamento de contas. A biblioteca continua pendente.
+
+## Etapa 7 • painel e estudos
+
+A página inicial destaca aulas, pendências, contagem regressiva, metas, cronômetro e desempenho. Os lembretes aparecem no painel. O tempo em andamento fica no navegador por usuário e período. Sessões salvas e metas usam registros estruturados de notes com o prefixo reservado <!--semestre:estudo:v1-->, separados das anotações manuais. Não há migração. Para excluir os registros de tempo, expanda Tempo salvo.
+
+O IRA estimado considera médias de matérias com todas as avaliações regulares lançadas, ponderadas por carga horária. Não há integração direta com o SIGAA. O script de exportação inclui manifesto, ícones e resposta de navegação sem conexão, sem cache de dados privados.

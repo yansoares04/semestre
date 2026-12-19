@@ -1,5 +1,6 @@
 "use client";
 import { Visual } from "./visual";
+import { Performance } from "./progress";
 import Dashboard from "./dashboard";
 import { FormEvent, useEffect, useState } from "react";
 import {
@@ -346,6 +347,7 @@ function Terms({ user }: { user: User }) {
             <Archive size={20} className="accent" />
             Histórico
           </h2>
+          <Performance uid={uid} terms={terms} />
           {!history.length && (
             <p className="muted mt-3 text-sm">
               Os períodos arquivados aparecerão aqui.

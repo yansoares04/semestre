@@ -234,6 +234,17 @@ export default function Agenda({ uid, courses, mode, datesRange }: Props) {
       Novo evento
     </button>
   );
+  function remaining(e: Entry) {
+    const delta = Date.parse(e.starts_at) - Date.now();
+    const days = (+asDate(dayOf(e)) - +asDate(today)) / dayMs;
+    if (delta < 0) return "Vencido";
+    if (days > 1) return "Em " + days + " dias";
+    if (days === 1) return "Amanhã";
+    const minutes = Math.ceil(delta / 60000);
+    return minutes >= 60
+      ? "Em " + Math.floor(minutes / 60) + "h " + (minutes % 60) + "min"
+      : "Em " + minutes + " min";
+  }
   function rows(list: Entry[]) {
     if (loading) return <p>Carregando agenda…</p>;
     if (!list.length)
@@ -265,8 +276,13 @@ export default function Agenda({ uid, courses, mode, datesRange }: Props) {
           )}
         </div>
         {mode === "home" ? (
-          <a href="#calendario" className="accent text-sm">
-            Agenda
+          <a
+            href="#calendario"
+            className={
+              "dueTag " + (Date.parse(e.starts_at) < Date.now() ? "late" : "")
+            }
+          >
+            {remaining(e)}
           </a>
         ) : (
           <div className="flex flex-wrap">
@@ -295,19 +311,46 @@ export default function Agenda({ uid, courses, mode, datesRange }: Props) {
     ));
   }
   if (mode === "home") {
-    const upcoming = events.filter((e) => !e.done && dayOf(e) >= today);
+    const pending = events.filter((e) => !e.done);
+    const upcoming = pending.filter(
+      (e) => Date.parse(e.starts_at) >= Date.now(),
+    );
+    const late = pending.filter((e) => Date.parse(e.starts_at) < Date.now());
+    const exams = upcoming.filter((e) => e.kind === "prova");
+    const soon = upcoming.filter(
+      (e) => dayOf(e) < plus(today, 7) && e.kind !== "prova",
+    );
     return (
-      <section className="panel p-5 mt-5">
-        <div className="toolbar justify-between mb-3">
-          <h2>Próximos 7 dias</h2>
-          <a className="accent font-semibold text-sm" href="#calendario">
-            Ver calendário
+      <section className="panel p-5 min-w-0">
+        <div className="flex justify-between items-center gap-2 flex-wrap mb-3">
+          <h2>Próximas provas</h2>
+          <a href="#calendario" className="accent text-sm font-semibold">
+            Ver calendário →
           </a>
         </div>
         {alert}
-        {rows(upcoming.filter((e) => dayOf(e) < plus(today, 7)))}
-        <h2 className="mt-5 mb-3">Próximas provas</h2>
-        {rows(upcoming.filter((e) => e.kind === "prova").slice(0, 3))}
+        {loading || exams.length ? (
+          rows(exams.slice(0, 3))
+        ) : (
+          <p className="muted text-sm">Nenhuma prova marcada.</p>
+        )}
+        <h2 className="mt-5 mb-2">Prazos nos próximos 7 dias</h2>
+        {!loading &&
+          (soon.length ? (
+            rows(soon)
+          ) : (
+            <p className="muted text-sm">Nenhuma entrega pendente.</p>
+          ))}
+        {!!late.length && (
+          <details className="mt-4">
+            <summary className="cursor-pointer font-semibold text-orange-600 text-sm">
+              {late.length === 1
+                ? "1 pendência em atraso"
+                : late.length + " pendências em atraso"}
+            </summary>
+            {rows(late)}
+          </details>
+        )}
       </section>
     );
   }

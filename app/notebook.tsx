@@ -217,7 +217,14 @@ export default function Notebook({
       .then(({ data, error }) => {
         if (!live) return;
         if (error) report("Não foi possível carregar o caderno.");
-        else set(data.map(unpack));
+        else
+          set(
+            data
+              .filter(
+                (row) => !row.markdown.startsWith("<!--semestre:estudo:v1-->"),
+              )
+              .map(unpack),
+          );
         load(false);
       });
     return () => {
