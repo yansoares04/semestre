@@ -1,3 +1,4 @@
+import Results from "./results";
 import { Visual, Waves } from "./visual";
 import { coverKey, removePhoto } from "./photos";
 import dynamic from "next/dynamic";
@@ -274,27 +275,37 @@ export default function Dashboard({
           <Visual key={c.id} uid={uid} course={c} />
           <section className="folder">
             <div className="folderTabs">
-              {["Resumo", "Arquivos", "Caderno", "Tarefas e provas"].map(
-                (v, i) => {
-                  const section = ["resumo", "arquivos", "caderno", "eventos"][
-                    i
-                  ];
-                  return (
-                    <a
-                      className="folderTab"
-                      aria-current={
-                        (tab || "resumo") === section ? "page" : undefined
-                      }
-                      key={v}
-                      href={"#materia/" + c.id + "/" + section}
-                    >
-                      {v}
-                    </a>
-                  );
-                },
-              )}
+              {[
+                "Resumo",
+                "Arquivos",
+                "Caderno",
+                "Tarefas e provas",
+                "Notas e faltas",
+              ].map((v, i) => {
+                const section = [
+                  "resumo",
+                  "arquivos",
+                  "caderno",
+                  "eventos",
+                  "notas",
+                ][i];
+                return (
+                  <a
+                    className="folderTab"
+                    aria-current={
+                      (tab || "resumo") === section ? "page" : undefined
+                    }
+                    key={v}
+                    href={"#materia/" + c.id + "/" + section}
+                  >
+                    {v}
+                  </a>
+                );
+              })}
             </div>
-            {tab === "caderno" ? (
+            {tab === "notas" ? (
+              <Results key={c.id} uid={uid} course={c} today={dayKey} />
+            ) : tab === "caderno" ? (
               <Notebook key={c.id} uid={uid} course={c.id} />
             ) : tab === "arquivos" ? (
               <Files key={c.id} uid={uid} course={c.id} />

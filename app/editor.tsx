@@ -100,6 +100,20 @@ export default function Editor({
             />
           </label>
           <label>
+            Média desejada
+            <input
+              type="number"
+              min="0"
+              max="10"
+              step="0.01"
+              required
+              value={c.passing_grade ?? 7}
+              onChange={(e) =>
+                change({ passing_grade: e.target.valueAsNumber })
+              }
+            />
+          </label>
+          <label>
             Número de provas
             <input
               type="number"

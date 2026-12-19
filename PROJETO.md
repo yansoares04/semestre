@@ -43,3 +43,9 @@ Calendário do período em mês, semana e lista de eventos, com filtro por maté
 As anotações usam notes com metadados de fotos e favoritos em um comentário ao fim do Markdown. O navegador redimensiona JPG, PNG e WebP de até 15 MB por imagem e guarda cada foto como PDF de uma página na pasta privada da conta em materiais. As imagens são exibidas a partir dos PDFs. Não há migração de banco. A atualização dos arquivos e das notas ocorre em operações separadas.
 
 O script fonts.mjs incorpora as fontes do KaTeX no CSS gerado antes do desenvolvimento e da compilação. Testes em navegador com API simulada cobriram criação, edição, busca, favoritos, exclusão, fotos, capa e avatar. Notas de avaliações, faltas e biblioteca continuam pendentes.
+
+## Etapa 6 • notas e faltas
+
+As avaliações regulares usam grades. A média parcial considera apenas notas preenchidas e o simulador considera os pesos das avaliações pendentes. A meta inicial é 7, editável em courses.passing_grade. O simulador arredonda a nota necessária para cima ao centésimo e não calcula prova final. A quantidade de provas define o mínimo de linhas sugeridas ao abrir a aba. Para reduzir a quantidade, edite a matéria e remova as avaliações excedentes.
+
+Cada falta fica em attendance com a duração em minutos. O saldo usa a carga horária e o percentual da matéria. Testes locais cobriram pesos, zero, pendências, alteração e exclusão de faltas e isolamento de contas. A biblioteca continua pendente.

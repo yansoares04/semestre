@@ -15,6 +15,7 @@ export type Course = {
   color: string;
   workload_hours: number;
   exam_count: number | null;
+  passing_grade: number | null;
   absence_limit_pct: number;
   class_schedules: Slot[];
 };
@@ -47,6 +48,7 @@ export function blank(): Course {
     color: colors[0],
     workload_hours: 60,
     exam_count: 3,
+    passing_grade: 7,
     absence_limit_pct: 25,
     class_schedules: [],
   };
@@ -55,7 +57,7 @@ export async function readCourses(uid: string, term: string) {
   const { data, error } = await db
     .from("courses")
     .select(
-      "id,name,code,professor,room,color,workload_hours,exam_count,absence_limit_pct,class_schedules(id,weekday,starts_at,ends_at)",
+      "id,name,code,professor,room,color,workload_hours,exam_count,passing_grade,absence_limit_pct,class_schedules(id,weekday,starts_at,ends_at)",
     )
     .eq("user_id", uid)
     .eq("term_id", term)
