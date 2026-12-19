@@ -28,3 +28,22 @@ input:not([type=checkbox]) {@apply mt-2 block w-full min-w-0 rounded-xl border b
 button:disabled {opacity:.6}
 .art svg {width:100%;height:70%;top:-10%;right:0;transform:rotate(-25deg)}
 @media(max-width:767px){.art svg{height:120%;top:-10%;width:55%;right:-7%}}
+.primary {@apply px-4 text-sm}
+.dashboard h1 {@apply mb-5 text-2xl font-bold tracking-tight sm:text-3xl}
+.dashboard nav a {@apply flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-3 text-center text-xs font-semibold lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:text-sm}
+.dashboard nav a[aria-current] {background:#10483f;color:white}
+.dashboard nav a:hover {box-shadow:inset 0 0 0 1px var(--accent)}
+.course {@apply border-t-[5px] p-5;overflow-wrap:anywhere}
+a.course:hover {box-shadow:0 5px 18px #13483717;transform:translateY(-2px)}
+.dashboard input:not([type=checkbox]),select {background:var(--surface);color:var(--ink);min-width:0}
+.dashboard input[type=color] {width:42px;height:42px;padding:4px;margin:0;cursor:pointer}
+select {@apply mt-2 block w-full rounded-xl border p-3 text-base font-normal}
+.slot {display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.slot label,form,label {min-width:0}
+p[role=alert]{@apply mb-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-900}
+@media(max-width:600px){
+.slot {grid-template-columns:1fr 1fr 40px}
+.slot label:first-child{grid-column:1/4}
+.slot input[type=time]{padding-left:5px;font-size:14px}
+.dashboard nav a{font-size:11px}
+}
