@@ -1,1 +1,17 @@
-# semestre
+# Semestre
+
+Organização pessoal de estudos com Next.js, TypeScript, Tailwind e Supabase.
+
+## Etapa 1
+
+Login por e-mail e senha, saída, tema claro ou escuro e períodos por conta. Cadastre um semestre como 2027.1. O primeiro fica ativo. Ao ativar outro, o anterior vai para o histórico.
+
+## Desenvolvimento
+
+Use Node.js 24 e execute `npm install && npm run dev`. Abra http://localhost:3000. O ambiente de desenvolvimento aponta para o mesmo projeto Supabase do site. As alterações feitas com contas reais persistem.
+
+## GitHub Pages
+
+Em Settings → Pages, escolha Deploy from a branch, main e /docs. O site fica em /semestre/. Após alterar o código, execute `npm run build` e envie também a pasta docs atualizada. Apenas a chave publicável pertence ao navegador. Nunca inclua senhas, chaves administrativas ou documentos pessoais no Git.
+
+Consulte [PROJETO.md](PROJETO.md) para continuar.

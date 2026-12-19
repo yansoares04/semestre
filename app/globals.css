@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:#f5f7f6; --surface:white; --ink:#182f2b; --muted:#566865;
+  --line:#dae4df; --accent:#087154;
+}
+.dark {
+  color-scheme:dark;
+  --bg:#101916; --surface:#182521; --ink:#f1faf6; --muted:#b9cbc4;
+  --line:#354943; --accent:#8be1bf;
+}
+body {background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+* {border-color:var(--line)}
+.wrap {@apply mx-auto max-w-6xl px-5 sm:px-10}
+header,.panel {background:var(--surface)}
+.panel {@apply rounded-3xl border}
+.accent {color:var(--accent)}
+.muted {color:var(--muted)}
+h2 {@apply flex items-center gap-2 text-lg font-bold}
+html:not(.dark) .theme svg:last-child,.dark .theme svg:first-child {display:none}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:540px){section svg[viewBox="0 0 320 230"]{right:-14%;opacity:.38}}
+label {@apply text-sm font-semibold}
+input:not([type=checkbox]) {@apply mt-2 block w-full min-w-0 rounded-xl border bg-transparent py-3 pl-3 text-base font-normal}
+.primary {@apply flex items-center justify-center gap-2 rounded-xl bg-emerald-800 py-3 font-semibold text-white hover:bg-emerald-900}
+button:disabled {opacity:.6}
+.art svg {width:100%;height:70%;top:-10%;right:0;transform:rotate(-25deg)}
+@media(max-width:767px){.art svg{height:120%;top:-10%;width:55%;right:-7%}}
